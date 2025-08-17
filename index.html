@@ -1,0 +1,41 @@
+<html>
+   <head>
+	<title>Motivational Message App by Nisarg Bhavsar</title>
+	<style>
+            * { font-size:40px; text-align:center; }
+              body { background-color: lightblue; }
+              h2 { border:solid; }
+              input[type="submit"] { border-radius:20px; }
+        </style>
+   </head>
+   <body>
+	 <h1> Motivational Message App </h1>
+    <form onsubmit="gm()">
+        <input type="submit" value="Get Message"/>
+    </form>
+    <h2 id="msg"/>
+    <h2 id="aut"/>
+
+    <script>
+        function gm() {
+            event.preventDefault();
+            let msg = document.getElementById("msg");
+            let aut = document.getElementById("aut");
+            let url = "https://quotes-api-self.vercel.app/quote";
+
+            fetch(url)
+            .then(res => res.json())
+            .then(data => {
+                msg.innerHTML = data.quote;
+                aut.innerHTML = data.author;
+            })
+            .catch(err => {
+                console.log("issue " + err);
+            });
+        }
+    </script>
+   </body>
+</html>
+
+
+
